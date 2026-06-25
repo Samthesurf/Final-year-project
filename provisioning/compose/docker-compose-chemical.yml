@@ -1,0 +1,132 @@
+# Docker Compose for Chemical Engineering department containers
+# VM: dept-chemical-vm
+# Container prefix: che-pc
+#
+# Container roles:
+#   che-pc-01: Main HTTP/login service      (128 MiB, 0.25 CPU)
+#   che-pc-02: Secondary HTTP service        (96 MiB,  0.20 CPU)
+#   che-pc-03: Benign client                 (64 MiB,  0.15 CPU)
+#   che-pc-04: Benign client                 (64 MiB,  0.15 CPU)
+#   che-pc-05: Passive workstation           (48 MiB,  0.10 CPU)
+#   che-pc-06: Spare target/utility          (48 MiB,  0.10 CPU)
+
+services:
+  che-pc-01:
+    container_name: che-pc-01
+    build:
+      context: .
+      dockerfile: Dockerfile.alpine-pc
+    hostname: che-pc-01
+    mem_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+    environment:
+      - ROLE=http_service
+      - DEPARTMENT=chemical
+      - CONTAINER_NAME=che-pc-01
+    # Main HTTP/login service — can run department_service.py
+    command: >
+      sh -c "
+        if [ -f /opt/college-ids/scripts/department_service.py ]; then
+          python3 /opt/college-ids/scripts/department_service.py
+            --host 0.0.0.0 --port 8080
+            --department chemical
+            --node-name che-pc-01;
+        else
+          echo 'che-pc-01 HTTP service ready';
+          while true; do sleep 3600; done;
+        fi
+      "
+    ports:
+      - "8080:8080"
+    volumes:
+      - /opt/college-ids/scripts:/opt/college-ids/scripts:ro
+      - /opt/college-ids/logs:/opt/college-ids/logs
+
+  che-pc-02:
+    container_name: che-pc-02
+    build:
+      context: .
+      dockerfile: Dockerfile.alpine-pc
+    hostname: che-pc-02
+    mem_limit: 96m
+    cpus: 0.20
+    restart: unless-stopped
+    environment:
+      - ROLE=http_service_secondary
+      - DEPARTMENT=chemical
+      - CONTAINER_NAME=che-pc-02
+    command: >
+      sh -c "
+        echo 'che-pc-02 secondary service ready';
+        python3 -m http.server 8081 --directory /data 2>/dev/null ||
+        while true; do sleep 3600; done
+      "
+    ports:
+      - "8081:8081"
+    volumes:
+      - /opt/college-ids/scripts:/opt/college-ids/scripts:ro
+
+  che-pc-03:
+    container_name: che-pc-03
+    build:
+      context: .
+      dockerfile: Dockerfile.alpine-pc
+    hostname: che-pc-03
+    mem_limit: 64m
+    cpus: 0.15
+    restart: unless-stopped
+    environment:
+      - ROLE=benign_client
+      - DEPARTMENT=chemical
+      - CONTAINER_NAME=che-pc-03
+    command: >
+      sh -c "echo 'che-pc-03 benign client ready'; while true; do sleep 3600; done"
+
+  che-pc-04:
+    container_name: che-pc-04
+    build:
+      context: .
+      dockerfile: Dockerfile.alpine-pc
+    hostname: che-pc-04
+    mem_limit: 64m
+    cpus: 0.15
+    restart: unless-stopped
+    environment:
+      - ROLE=benign_client
+      - DEPARTMENT=chemical
+      - CONTAINER_NAME=che-pc-04
+    command: >
+      sh -c "echo 'che-pc-04 benign client ready'; while true; do sleep 3600; done"
+
+  che-pc-05:
+    container_name: che-pc-05
+    build:
+      context: .
+      dockerfile: Dockerfile.alpine-pc
+    hostname: che-pc-05
+    mem_limit: 48m
+    cpus: 0.10
+    restart: unless-stopped
+    environment:
+      - ROLE=passive_workstation
+      - DEPARTMENT=chemical
+      - CONTAINER_NAME=che-pc-05
+    command: >
+      sh -c "echo 'che-pc-05 passive workstation ready'; while true; do sleep 3600; done"
+
+  che-pc-06:
+    container_name: che-pc-06
+    build:
+      context: .
+      dockerfile: Dockerfile.alpine-pc
+    hostname: che-pc-06
+    mem_limit: 48m
+    cpus: 0.10
+    restart: unless-stopped
+    environment:
+      - ROLE=spare_target
+      - DEPARTMENT=chemical
+      - CONTAINER_NAME=che-pc-06
+    command: >
+      sh -c "echo 'che-pc-06 spare target ready'; while true; do sleep 3600; done"

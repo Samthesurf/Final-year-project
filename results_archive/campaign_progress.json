@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "current_run": 270,
+  "total_runs": 270,
+  "percentage": 100.0,
+  "failed_runs": 0,
+  "success_rate": 100.0,
+  "total_duration_hours": 93.1,
+  "campaign_start": "2026-05-22T09:58:31",
+  "campaign_end": "2026-05-26T07:02:55",
+  "last_update": "2026-05-26T07:02:55"
+}

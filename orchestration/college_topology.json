@@ -1,0 +1,492 @@
+{
+  "lab_name": "college-engineering-ids-lab",
+  "description": "Phased 11-VM college network IDS lab with an optional mitigation VM emergency-stop node.",
+  "host_profile": {
+    "cpu_threads": 8,
+    "memory_gib": 23,
+    "free_disk_gib": 69,
+    "hypervisor": "qemu-kvm",
+    "container_runtime": [
+      "docker",
+      "podman"
+    ],
+    "alpine_iso": "alpine-virt-3.23.3-x86_64.iso"
+  },
+  "phases": [
+    {
+      "name": "daily-build",
+      "description": "Resource-aware build mode for routine work.",
+      "active_vms": [
+        "router-vm",
+        "attacker-vm",
+        "dept-computer-vm",
+        "dept-electrical-vm",
+        "dept-mechanical-vm"
+      ]
+    },
+    {
+      "name": "demo-full",
+      "description": "Full topology for short, supervised demonstration windows.",
+      "active_vms": [
+        "router-vm",
+        "attacker-vm",
+        "dept-biomedical-vm",
+        "dept-electrical-vm",
+        "dept-computer-vm",
+        "dept-civil-vm",
+        "dept-chemical-vm",
+        "dept-petroleum-vm",
+        "dept-aeronautical-vm",
+        "dept-mechanical-vm",
+        "dept-mechatronics-vm"
+      ]
+    }
+  ],
+  "networks": [
+    {
+      "name": "attacker-net",
+      "bridge": "virbr-attacker",
+      "cidr": "10.50.0.0/29",
+      "gateway": "10.50.0.1",
+      "role": "attacker_segment",
+      "notes": "Attacker VM reaches the lab through the router VM."
+    },
+    {
+      "name": "campus-backbone",
+      "bridge": "virbr-campus",
+      "cidr": "10.60.0.0/24",
+      "gateway": "10.60.0.1",
+      "role": "shared_backbone",
+      "notes": "Department VMs connect to the shared routed backbone in phase 1."
+    },
+    {
+      "name": "mgmt-net",
+      "bridge": "virbr-mgmt",
+      "cidr": "10.70.0.0/28",
+      "gateway": "10.70.0.1",
+      "role": "optional_management",
+      "notes": "Optional management access for SSH, file sync, and dashboard reachability."
+    }
+  ],
+  "department_segments": [
+    {
+      "slug": "biomedical",
+      "display_name": "Biomedical Engineering",
+      "code": "bio",
+      "cidr": "10.60.11.0/29"
+    },
+    {
+      "slug": "electrical",
+      "display_name": "Electrical Engineering",
+      "code": "eee",
+      "cidr": "10.60.12.0/29"
+    },
+    {
+      "slug": "computer",
+      "display_name": "Computer Engineering",
+      "code": "cpe",
+      "cidr": "10.60.13.0/29"
+    },
+    {
+      "slug": "civil",
+      "display_name": "Civil Engineering",
+      "code": "civ",
+      "cidr": "10.60.14.0/29"
+    },
+    {
+      "slug": "chemical",
+      "display_name": "Chemical Engineering",
+      "code": "che",
+      "cidr": "10.60.15.0/29"
+    },
+    {
+      "slug": "petroleum",
+      "display_name": "Petroleum Engineering",
+      "code": "pet",
+      "cidr": "10.60.16.0/29"
+    },
+    {
+      "slug": "aeronautical",
+      "display_name": "Aeronautical Engineering",
+      "code": "aer",
+      "cidr": "10.60.17.0/29"
+    },
+    {
+      "slug": "mechanical",
+      "display_name": "Mechanical Engineering",
+      "code": "mec",
+      "cidr": "10.60.18.0/29"
+    },
+    {
+      "slug": "mechatronics",
+      "display_name": "Mechatronics Engineering",
+      "code": "mtr",
+      "cidr": "10.60.19.0/29"
+    }
+  ],
+  "vms": [
+    {
+      "name": "attacker-vm",
+      "role": "attacker",
+      "display_name": "Attacker VM",
+      "memory_mib": 1024,
+      "vcpus": 2,
+      "disk_gib": 6,
+      "layout": {
+        "x": 100,
+        "y": 660
+      },
+      "networks": [
+        "attacker-net",
+        "mgmt-net"
+      ]
+    },
+    {
+      "name": "router-vm",
+      "role": "router",
+      "display_name": "Router VM",
+      "memory_mib": 512,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "layout": {
+        "x": 500,
+        "y": 660
+      },
+      "networks": [
+        "attacker-net",
+        "campus-backbone",
+        "mgmt-net"
+      ]
+    },
+    {
+      "name": "mitigation-vm",
+      "role": "mitigation",
+      "display_name": "Mitigation VM",
+      "memory_mib": 256,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "layout": {
+        "x": 300,
+        "y": 900
+      },
+      "networks": [
+        "mgmt-net"
+      ]
+    },
+    {
+      "name": "dept-biomedical-vm",
+      "role": "department",
+      "department": "biomedical",
+      "display_name": "Biomedical Engineering",
+      "memory_mib": 768,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 900,
+        "y": 420
+      }
+    },
+    {
+      "name": "dept-electrical-vm",
+      "role": "department",
+      "department": "electrical",
+      "display_name": "Electrical Engineering",
+      "memory_mib": 768,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 1300,
+        "y": 420
+      }
+    },
+    {
+      "name": "dept-computer-vm",
+      "role": "department",
+      "department": "computer",
+      "display_name": "Computer Engineering",
+      "memory_mib": 1024,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 1700,
+        "y": 420
+      }
+    },
+    {
+      "name": "dept-civil-vm",
+      "role": "department",
+      "department": "civil",
+      "display_name": "Civil Engineering",
+      "memory_mib": 768,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 900,
+        "y": 660
+      }
+    },
+    {
+      "name": "dept-chemical-vm",
+      "role": "department",
+      "department": "chemical",
+      "display_name": "Chemical Engineering",
+      "memory_mib": 768,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 1300,
+        "y": 660
+      }
+    },
+    {
+      "name": "dept-petroleum-vm",
+      "role": "department",
+      "department": "petroleum",
+      "display_name": "Petroleum Engineering",
+      "memory_mib": 768,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 1700,
+        "y": 660
+      }
+    },
+    {
+      "name": "dept-aeronautical-vm",
+      "role": "department",
+      "department": "aeronautical",
+      "display_name": "Aeronautical Engineering",
+      "memory_mib": 768,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 900,
+        "y": 900
+      }
+    },
+    {
+      "name": "dept-mechanical-vm",
+      "role": "department",
+      "department": "mechanical",
+      "display_name": "Mechanical Engineering",
+      "memory_mib": 1024,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 1300,
+        "y": 900
+      }
+    },
+    {
+      "name": "dept-mechatronics-vm",
+      "role": "department",
+      "department": "mechatronics",
+      "display_name": "Mechatronics Engineering",
+      "memory_mib": 1024,
+      "vcpus": 1,
+      "disk_gib": 4,
+      "container_count": 6,
+      "layout": {
+        "x": 1700,
+        "y": 900
+      }
+    }
+  ],
+  "departments": [
+    {
+      "slug": "biomedical",
+      "display_name": "Biomedical Engineering",
+      "vm_name": "dept-biomedical-vm",
+      "code": "bio",
+      "container_prefix": "bio-pc",
+      "containers": [
+        "bio-pc-01",
+        "bio-pc-02",
+        "bio-pc-03",
+        "bio-pc-04",
+        "bio-pc-05",
+        "bio-pc-06"
+      ]
+    },
+    {
+      "slug": "electrical",
+      "display_name": "Electrical Engineering",
+      "vm_name": "dept-electrical-vm",
+      "code": "eee",
+      "container_prefix": "eee-pc",
+      "containers": [
+        "eee-pc-01",
+        "eee-pc-02",
+        "eee-pc-03",
+        "eee-pc-04",
+        "eee-pc-05",
+        "eee-pc-06"
+      ]
+    },
+    {
+      "slug": "computer",
+      "display_name": "Computer Engineering",
+      "vm_name": "dept-computer-vm",
+      "code": "cpe",
+      "container_prefix": "cpe-pc",
+      "containers": [
+        "cpe-pc-01",
+        "cpe-pc-02",
+        "cpe-pc-03",
+        "cpe-pc-04",
+        "cpe-pc-05",
+        "cpe-pc-06"
+      ]
+    },
+    {
+      "slug": "civil",
+      "display_name": "Civil Engineering",
+      "vm_name": "dept-civil-vm",
+      "code": "civ",
+      "container_prefix": "civ-pc",
+      "containers": [
+        "civ-pc-01",
+        "civ-pc-02",
+        "civ-pc-03",
+        "civ-pc-04",
+        "civ-pc-05",
+        "civ-pc-06"
+      ]
+    },
+    {
+      "slug": "chemical",
+      "display_name": "Chemical Engineering",
+      "vm_name": "dept-chemical-vm",
+      "code": "che",
+      "container_prefix": "che-pc",
+      "containers": [
+        "che-pc-01",
+        "che-pc-02",
+        "che-pc-03",
+        "che-pc-04",
+        "che-pc-05",
+        "che-pc-06"
+      ]
+    },
+    {
+      "slug": "petroleum",
+      "display_name": "Petroleum Engineering",
+      "vm_name": "dept-petroleum-vm",
+      "code": "pet",
+      "container_prefix": "pet-pc",
+      "containers": [
+        "pet-pc-01",
+        "pet-pc-02",
+        "pet-pc-03",
+        "pet-pc-04",
+        "pet-pc-05",
+        "pet-pc-06"
+      ]
+    },
+    {
+      "slug": "aeronautical",
+      "display_name": "Aeronautical Engineering",
+      "vm_name": "dept-aeronautical-vm",
+      "code": "aer",
+      "container_prefix": "aer-pc",
+      "containers": [
+        "aer-pc-01",
+        "aer-pc-02",
+        "aer-pc-03",
+        "aer-pc-04",
+        "aer-pc-05",
+        "aer-pc-06"
+      ]
+    },
+    {
+      "slug": "mechanical",
+      "display_name": "Mechanical Engineering",
+      "vm_name": "dept-mechanical-vm",
+      "code": "mec",
+      "container_prefix": "mec-pc",
+      "containers": [
+        "mec-pc-01",
+        "mec-pc-02",
+        "mec-pc-03",
+        "mec-pc-04",
+        "mec-pc-05",
+        "mec-pc-06"
+      ]
+    },
+    {
+      "slug": "mechatronics",
+      "display_name": "Mechatronics Engineering",
+      "vm_name": "dept-mechatronics-vm",
+      "code": "mtr",
+      "container_prefix": "mtr-pc",
+      "containers": [
+        "mtr-pc-01",
+        "mtr-pc-02",
+        "mtr-pc-03",
+        "mtr-pc-04",
+        "mtr-pc-05",
+        "mtr-pc-06"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": "attacker-vm",
+      "target": "router-vm",
+      "network": "attacker-net"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-biomedical-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-electrical-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-computer-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-civil-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-chemical-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-petroleum-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-aeronautical-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-mechanical-vm",
+      "network": "campus-backbone"
+    },
+    {
+      "source": "router-vm",
+      "target": "dept-mechatronics-vm",
+      "network": "campus-backbone"
+    }
+  ]
+}

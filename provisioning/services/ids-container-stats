@@ -1,0 +1,38 @@
+#!/sbin/openrc-run
+# ── ids-container-stats ──────────────────────────────────────────────
+# OpenRC service to run container_stats_agent.py on department VMs.
+# Config file: /etc/conf.d/ids-container-stats
+# ─────────────────────────────────────────────────────────────────────
+
+name="IDS Container Stats Agent"
+description="Writes container telemetry JSON for the IDS dashboard"
+
+: ${NODE_NAME:="$(hostname)"}
+: ${DEPARTMENT:=""}
+: ${INTERVAL:="5"}
+
+command="/usr/bin/python3"
+department_flag=""
+if [ -n "${DEPARTMENT}" ]; then
+    department_flag="--department ${DEPARTMENT}"
+fi
+command_args="/opt/college-ids/scripts/container_stats_agent.py \
+    --node-name ${NODE_NAME} \
+    ${department_flag} \
+    --interval ${INTERVAL} \
+    --output-file /opt/college-ids/telemetry/container_stats/${NODE_NAME}.json"
+command_background=true
+pidfile="/var/run/ids-container-stats.pid"
+output_log="/opt/college-ids/logs/container-stats.log"
+error_log="/opt/college-ids/logs/container-stats.err"
+
+depend() {
+    need net docker
+    after firewall ids-heartbeat
+}
+
+start_pre() {
+    checkpath --directory --owner root:root --mode 0755 \
+        /opt/college-ids/telemetry/container_stats \
+        /opt/college-ids/logs
+}

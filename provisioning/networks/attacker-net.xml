@@ -1,0 +1,13 @@
+<network>
+  <name>attacker-net</name>
+  <bridge name="virbr-attack" stp="on" delay="0"/>
+  <forward mode="nat"/>
+  <ip address="10.50.0.1" netmask="255.255.255.248">
+    <dhcp>
+      <!-- router-vm on attacker-net -->
+      <host mac="52:54:00:A0:00:01" name="router-vm" ip="10.50.0.2"/>
+      <!-- attacker-vm on attacker-net -->
+      <host mac="52:54:00:A0:00:02" name="attacker-vm" ip="10.50.0.3"/>
+    </dhcp>
+  </ip>
+</network>

@@ -1,0 +1,21 @@
+{
+  "run_id": "computer_http_flood_20260423_004407",
+  "scenario": "http_flood",
+  "started_at": "2026-04-22T23:44:12",
+  "finished_at": "2026-04-22T23:46:13",
+  "status": "completed",
+  "target": {
+    "url": "http://10.60.13.3:8080/"
+  },
+  "parameters": {
+    "workers": 12,
+    "duration": 120.0,
+    "method": "GET"
+  },
+  "results": {
+    "attempts": 4169,
+    "successes": 4161,
+    "http_errors": 0,
+    "errors": 8
+  }
+}

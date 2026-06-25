@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Network IDS Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero panel">
+      <div>
+        <p class="eyebrow">College Network IDS</p>
+        <h1>Engineering Network Security Dashboard</h1>
+        <p class="hero-copy">
+          Real-time view of department VMs, IDS detections, traffic bursts, and
+          attack evidence across the simulated college network.
+        </p>
+      </div>
+      <div class="hero-status">
+        <span class="status-chip" id="system-state-chip">Waiting for data</span>
+        <p id="last-update-text">No updates yet</p>
+      </div>
+    </header>
+
+    <section class="summary-grid" id="summary-grid"></section>
+
+    <section class="toolbar panel">
+      <div class="toolbar-group">
+        <label>
+          Window
+          <select id="window-select">
+            <option value="15m">15m</option>
+            <option value="30m" selected>30m</option>
+            <option value="1h">1h</option>
+            <option value="6h">6h</option>
+            <option value="24h">24h</option>
+          </select>
+        </label>
+        <label>
+          Department
+          <select id="department-select">
+            <option value="">All departments</option>
+          </select>
+        </label>
+        <label>
+          Node
+          <select id="node-select">
+            <option value="">All nodes</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar-group toolbar-actions">
+        <button id="refresh-button" type="button">Refresh now</button>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel topology-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Topology</p>
+            <h2>College Network Map</h2>
+          </div>
+          <div class="topology-heading-actions">
+            <p class="panel-copy">Click a node to filter the charts and evidence table.</p>
+            <div class="topology-zoom-controls" aria-label="Topology zoom controls">
+              <button id="topology-zoom-out" type="button">Zoom out</button>
+              <span id="topology-zoom-level" class="topology-zoom-level">100%</span>
+              <button id="topology-zoom-in" type="button">Zoom in</button>
+            </div>
+          </div>
+        </div>
+        <div class="topology-wrapper" style="position: relative;">
+          <svg id="topology-svg" viewBox="0 0 2100 1400" aria-label="Network topology"></svg>
+          <div id="department-tooltip" class="department-tooltip" style="display: none; position: absolute; z-index: 10;"></div>
+        </div>
+      </section>
+
+      <section class="panel latest-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Latest Inference</p>
+            <h2>Current IDS State</h2>
+          </div>
+        </div>
+        <div id="latest-metrics" class="metric-stack empty-state">No IDS events yet.</div>
+      </section>
+
+      <section class="panel model-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Model Context</p>
+            <h2>Training Baseline And Runtime</h2>
+          </div>
+        </div>
+        <div id="model-context" class="empty-state">Model metadata will appear here.</div>
+      </section>
+    </div>
+
+    <section class="panel department-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="panel-kicker">Departments</p>
+          <h2>Department VM Status</h2>
+        </div>
+      </div>
+      <div id="department-cards" class="department-grid"></div>
+    </section>
+
+    <section class="chart-grid">
+      <section class="panel chart-panel">
+        <div class="panel-heading compact">
+          <h2>Risk Trend</h2>
+        </div>
+        <div id="risk-chart" class="chart"></div>
+      </section>
+      <section class="panel chart-panel">
+        <div class="panel-heading compact">
+          <h2>Model Probabilities</h2>
+        </div>
+        <div id="probability-chart" class="chart"></div>
+      </section>
+      <section class="panel chart-panel">
+        <div class="panel-heading compact">
+          <h2>Traffic Burst Activity</h2>
+        </div>
+        <div id="activity-chart" class="chart"></div>
+      </section>
+      <section class="panel chart-panel">
+        <div class="panel-heading compact">
+          <h2>Latency And Protocol Mix</h2>
+        </div>
+        <div id="latency-chart" class="chart"></div>
+      </section>
+    </section>
+
+    <div class="secondary-grid">
+      <section class="panel alerts-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Alerts</p>
+            <h2>High-Risk Feed</h2>
+          </div>
+        </div>
+        <div id="alerts-feed" class="feed-list empty-state">No alerts yet.</div>
+      </section>
+
+      <section class="panel manifests-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Runs</p>
+            <h2>Attack Manifests</h2>
+          </div>
+        </div>
+        <div id="manifest-list" class="feed-list empty-state">No run manifests yet.</div>
+      </section>
+
+      <section class="panel correlation-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Validation</p>
+            <h2>Attack vs Detection</h2>
+          </div>
+        </div>
+        <div id="attack-detection-summary" class="metric-stack empty-state">
+          No attack lifecycle data yet.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Scenario</th>
+                <th>Attack state</th>
+                <th>IDS state</th>
+                <th>MLP hits</th>
+                <th>RF hits</th>
+                <th>First detection</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody id="attack-detection-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel events-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="panel-kicker">Evidence</p>
+          <h2>Event Timeline</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Node</th>
+              <th>Department</th>
+              <th>Scenario</th>
+              <th>RF</th>
+              <th>MLP</th>
+              <th>Risk</th>
+              <th>Level</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="events-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

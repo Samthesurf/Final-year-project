@@ -1,0 +1,40 @@
+#!/sbin/openrc-run
+# ── ids-heartbeat ────────────────────────────────────────────────────
+# OpenRC service to run the heartbeat agent on every lab VM.
+# Config file: /etc/conf.d/ids-heartbeat
+# ─────────────────────────────────────────────────────────────────────
+
+name="IDS Heartbeat Agent"
+description="Writes periodic heartbeat JSON for the IDS dashboard"
+
+: ${NODE_NAME:="$(hostname)"}
+: ${ROLE:="department"}
+: ${DEPARTMENT:=""}
+: ${INTERVAL:="5"}
+
+command="/usr/bin/python3"
+department_flag=""
+if [ -n "${DEPARTMENT}" ]; then
+    department_flag="--department ${DEPARTMENT}"
+fi
+command_args="/opt/college-ids/scripts/heartbeat_agent.py \
+    --node-name ${NODE_NAME} \
+    --role ${ROLE} \
+    ${department_flag} \
+    --interval ${INTERVAL} \
+    --output-file /opt/college-ids/telemetry/heartbeats/${NODE_NAME}.json"
+command_background=true
+pidfile="/var/run/ids-heartbeat.pid"
+output_log="/opt/college-ids/logs/heartbeat.log"
+error_log="/opt/college-ids/logs/heartbeat.err"
+
+depend() {
+    need net
+    after firewall
+}
+
+start_pre() {
+    checkpath --directory --owner root:root --mode 0755 \
+        /opt/college-ids/telemetry/heartbeats \
+        /opt/college-ids/logs
+}

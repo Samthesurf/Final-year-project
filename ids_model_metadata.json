@@ -1,0 +1,114 @@
+{
+  "dataset_root": "/home/samuelsurf/Downloads/Dataset",
+  "selected_profiles": [
+    "benign",
+    "tcp_flood",
+    "http_flood",
+    "arp_spoofing",
+    "dictionary_bruteforce"
+  ],
+  "selected_features": [
+    "inter_arrival_time",
+    "payload_length",
+    "tcp_window_size",
+    "stream_1_count",
+    "stream_5_count",
+    "stream_10_count",
+    "jitter",
+    "stream_jitter_1_var",
+    "channel_1_count",
+    "var_p"
+  ],
+  "profile_summaries": {
+    "benign": {
+      "label": 0,
+      "rows_loaded": 1182798,
+      "source_files": [
+        "benign dataset/BenignTraffic.csv",
+        "benign dataset/BenignTraffic1.csv",
+        "benign dataset/BenignTraffic2.csv",
+        "benign dataset/BenignTraffic3.csv"
+      ]
+    },
+    "tcp_flood": {
+      "label": 1,
+      "rows_loaded": 619201,
+      "source_files": [
+        "DOS/DoS-TCP_Flood.csv",
+        "DDoS-TCP_Flood1.csv",
+        "DDoS-TCP_Flood2.csv",
+        "DDoS-TCP_Flood3.csv",
+        "DDoS-TCP_Flood4.csv",
+        "DDoS-TCP_Flood5.csv",
+        "DDoS-TCP_Flood6.csv"
+      ]
+    },
+    "http_flood": {
+      "label": 1,
+      "rows_loaded": 290346,
+      "source_files": [
+        "DDoS-HTTP_Flood-(1).csv"
+      ]
+    },
+    "arp_spoofing": {
+      "label": 1,
+      "rows_loaded": 587798,
+      "source_files": [
+        "ARP Spoofing/MITM-ArpSpoofing.csv",
+        "ARP Spoofing/MITM-ArpSpoofing1.csv"
+      ]
+    },
+    "dictionary_bruteforce": {
+      "label": 1,
+      "rows_loaded": 131477,
+      "source_files": [
+        "Brute force/DictionaryBruteForce.csv"
+      ]
+    }
+  },
+  "class_counts_before_balance": {
+    "1": 1628822,
+    "0": 1182798
+  },
+  "class_counts_after_balance": {
+    "0": 1182798,
+    "1": 1182798
+  },
+  "default_device_profile": "remote_camera",
+  "device_profiles": {
+    "lab_camera": {
+      "display_name": "Lab Camera Node",
+      "vulnerability_weight": 0.75
+    },
+    "remote_camera": {
+      "display_name": "Remote Camera Node",
+      "vulnerability_weight": 0.85
+    },
+    "hardened_camera": {
+      "display_name": "Hardened Camera Node",
+      "vulnerability_weight": 0.6
+    }
+  },
+  "attack_profiles": {
+    "benign": {
+      "display_name": "Benign",
+      "impact_factor": 0.0
+    },
+    "tcp_flood": {
+      "display_name": "TCP Flood",
+      "impact_factor": 0.85
+    },
+    "http_flood": {
+      "display_name": "HTTP Flood",
+      "impact_factor": 0.8
+    },
+    "arp_spoofing": {
+      "display_name": "ARP Spoofing",
+      "impact_factor": 0.9
+    },
+    "dictionary_bruteforce": {
+      "display_name": "Dictionary Brute Force",
+      "impact_factor": 0.7
+    }
+  }
+}

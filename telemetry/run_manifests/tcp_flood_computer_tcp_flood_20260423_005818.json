@@ -1,0 +1,21 @@
+{
+  "run_id": "computer_tcp_flood_20260423_005818",
+  "scenario": "tcp_flood",
+  "started_at": "2026-04-22T23:58:25",
+  "finished_at": "2026-04-23T00:02:06",
+  "status": "completed",
+  "target": {
+    "host": "10.60.13.3",
+    "port": 8080
+  },
+  "parameters": {
+    "workers": 16,
+    "duration": 220.0,
+    "payload_size": 256
+  },
+  "results": {
+    "attempts": 7043,
+    "connections_opened": 3743,
+    "errors": 3300
+  }
+}

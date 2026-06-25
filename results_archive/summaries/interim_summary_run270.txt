@@ -1,0 +1,45 @@
+=== Interim Summary — After Run 270 — 2026-05-26T07:02:55 ===
+
+--- Campaign Progress ---
+{
+  "status": "complete",
+  "current_run": 270,
+  "total_runs": 270,
+  "percentage": 100.0,
+  "failed_runs": 0,
+  "success_rate": 100.0,
+  "total_duration_hours": 93.1,
+  "campaign_start": "2026-05-22T09:58:31",
+  "campaign_end": "2026-05-26T07:02:55",
+  "last_update": "2026-05-26T07:02:55"
+}
+
+--- Run Log (last 10) ---
+261,http_flood,HIGH,dept-mechanical-vm,completed,188,mechanical-vm_http_flood_run261_20260526_042640,2026-05-26T04:29:48,""
+262,tcp_flood,MEDIUM,dept-electrical-vm,completed,127,electrical-vm_tcp_flood_run262_20260526_044448,2026-05-26T04:46:56,""
+263,http_flood,MEDIUM,dept-computer-vm,completed,129,computer-vm_http_flood_run263_20260526_050156,2026-05-26T05:04:05,""
+264,dictionary_bruteforce,BURST,dept-mechanical-vm,completed,17,mechanical-vm_dictionary_bruteforce_run264_20260526_051910,2026-05-26T05:19:27,""
+265,http_flood,BURST,dept-electrical-vm,completed,248,electrical-vm_http_flood_run265_20260526_053428,2026-05-26T05:38:36,""
+266,http_flood,HIGH,dept-computer-vm,completed,189,computer-vm_http_flood_run266_20260526_055341,2026-05-26T05:56:50,""
+267,dictionary_bruteforce,MEDIUM,dept-mechanical-vm,completed,23,mechanical-vm_dictionary_bruteforce_run267_20260526_061155,2026-05-26T06:12:18,""
+268,tcp_flood,MEDIUM,dept-electrical-vm,completed,127,electrical-vm_tcp_flood_run268_20260526_062718,2026-05-26T06:29:25,""
+269,dictionary_bruteforce,MEDIUM,dept-computer-vm,completed,22,computer-vm_dictionary_bruteforce_run269_20260526_064425,2026-05-26T06:44:47,""
+270,tcp_flood,HIGH,dept-mechanical-vm,completed,188,mechanical-vm_tcp_flood_run270_20260526_065947,2026-05-26T07:02:55,""
+
+--- Scenario Counts ---
+tcp_flood: 84
+http_flood: 97
+dictionary_bruteforce: 89
+
+--- Intensity Counts ---
+BURST: 37
+HIGH: 72
+MEDIUM: 161
+
+--- Status Counts ---
+completed: 270
+
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       4.3Gi       2.2Gi       3.3Mi       1.5Gi       3.4Gi
+Swap:          6.0Gi       1.7Gi       4.3Gi

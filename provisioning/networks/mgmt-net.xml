@@ -1,0 +1,21 @@
+<network>
+  <name>mgmt-net</name>
+  <bridge name="virbr-mgmt" stp="on" delay="0"/>
+  <forward mode="nat"/>
+  <ip address="10.70.0.1" netmask="255.255.255.240">
+    <dhcp>
+      <host mac="52:54:00:D0:00:01" name="router-vm"            ip="10.70.0.2"/>
+      <host mac="52:54:00:D0:00:02" name="attacker-vm"          ip="10.70.0.3"/>
+      <host mac="52:54:00:D0:00:03" name="dept-biomedical-vm"   ip="10.70.0.4"/>
+      <host mac="52:54:00:D0:00:04" name="dept-electrical-vm"   ip="10.70.0.5"/>
+      <host mac="52:54:00:D0:00:05" name="dept-computer-vm"     ip="10.70.0.6"/>
+      <host mac="52:54:00:D0:00:06" name="dept-civil-vm"        ip="10.70.0.7"/>
+      <host mac="52:54:00:D0:00:07" name="dept-chemical-vm"     ip="10.70.0.8"/>
+      <host mac="52:54:00:D0:00:08" name="dept-petroleum-vm"    ip="10.70.0.9"/>
+      <host mac="52:54:00:D0:00:09" name="dept-aeronautical-vm" ip="10.70.0.10"/>
+      <host mac="52:54:00:D0:00:10" name="dept-mechanical-vm"   ip="10.70.0.11"/>
+      <host mac="52:54:00:D0:00:11" name="dept-mechatronics-vm" ip="10.70.0.12"/>
+      <host mac="52:54:00:D0:00:13" name="mitigation-vm"        ip="10.70.0.13"/>
+    </dhcp>
+  </ip>
+</network>

@@ -1,0 +1,21 @@
+<network>
+  <name>campus-backbone</name>
+  <bridge name="virbr-campus" stp="on" delay="0"/>
+  <forward mode="nat"/>
+  <ip address="10.60.0.1" netmask="255.255.255.0">
+    <dhcp>
+      <!-- router-vm on campus-backbone -->
+      <host mac="52:54:00:C0:00:01" name="router-vm"            ip="10.60.0.2"/>
+      <!-- department VMs -->
+      <host mac="52:54:00:C0:00:11" name="dept-biomedical-vm"   ip="10.60.0.11"/>
+      <host mac="52:54:00:C0:00:12" name="dept-electrical-vm"   ip="10.60.0.12"/>
+      <host mac="52:54:00:C0:00:13" name="dept-computer-vm"     ip="10.60.0.13"/>
+      <host mac="52:54:00:C0:00:14" name="dept-civil-vm"        ip="10.60.0.14"/>
+      <host mac="52:54:00:C0:00:15" name="dept-chemical-vm"     ip="10.60.0.15"/>
+      <host mac="52:54:00:C0:00:16" name="dept-petroleum-vm"    ip="10.60.0.16"/>
+      <host mac="52:54:00:C0:00:17" name="dept-aeronautical-vm" ip="10.60.0.17"/>
+      <host mac="52:54:00:C0:00:18" name="dept-mechanical-vm"   ip="10.60.0.18"/>
+      <host mac="52:54:00:C0:00:19" name="dept-mechatronics-vm" ip="10.60.0.19"/>
+    </dhcp>
+  </ip>
+</network>

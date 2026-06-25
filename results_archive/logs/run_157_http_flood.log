@@ -1,0 +1,28 @@
+[OK] Active manifest written on attacker-vm: http_flood_electrical-vm_http_flood_run157_20260524_104555.json
+[OK] Override active on dept-electrical-vm (10.60.0.12) scenario=http_flood run_id=electrical-vm_http_flood_run157_20260524_104555
+[OK] Override active on router-vm (10.50.0.2) scenario=http_flood run_id=electrical-vm_http_flood_run157_20260524_104555
+[RUN] python3 /opt/college-ids/scripts/attack_runner.py http_flood --run-id electrical-vm_http_flood_run157_20260524_104555 --url http://10.60.0.12:8080/ --workers 20 --duration 180 --method GET --event-log /opt/college-ids/traffic_logs/attack_runner.jsonl --manifest-file /opt/college-ids/telemetry/run_manifests/http_flood_electrical-vm_http_flood_run157_20260524_104555.json
+{
+  "run_id": "electrical-vm_http_flood_run157_20260524_104555",
+  "scenario": "http_flood",
+  "started_at": "2026-05-24T10:46:03",
+  "finished_at": "2026-05-24T10:49:04",
+  "status": "completed",
+  "target": {
+    "url": "http://10.60.0.12:8080/"
+  },
+  "parameters": {
+    "workers": 20,
+    "duration": 180.0,
+    "method": "GET"
+  },
+  "results": {
+    "attempts": 1200,
+    "successes": 0,
+    "http_errors": 0,
+    "errors": 1200
+  }
+}
+[DONE] Live attack complete: run_id=electrical-vm_http_flood_run157_20260524_104555 scenario=http_flood target=dept-electrical-vm
+[OK] Override cleared on dept-electrical-vm
+[OK] Override cleared on router-vm

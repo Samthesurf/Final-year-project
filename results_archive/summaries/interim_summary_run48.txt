@@ -1,0 +1,49 @@
+=== Interim Summary — After Run 48 — 2026-05-22T23:00:11 ===
+
+--- Campaign Progress ---
+{
+  "status": "running",
+  "current_run": 48,
+  "total_runs": 270,
+  "percentage": 17.8,
+  "last_scenario": "dictionary_bruteforce",
+  "last_intensity": "MEDIUM",
+  "last_target": "dept-mechanical-vm",
+  "last_status": "completed",
+  "failed_runs": 0,
+  "success_rate": 100.0,
+  "elapsed_hours": 13.0,
+  "estimated_remaining_hours": 55.5,
+  "last_update": "2026-05-22T23:00:11",
+  "campaign_start": "2026-05-22T09:58:31"
+}
+
+--- Run Log (last 10) ---
+39,dictionary_bruteforce,MEDIUM,dept-mechanical-vm,completed,23,mechanical-vm_dictionary_bruteforce_run39_20260522_202811,2026-05-22T20:28:34,""
+40,tcp_flood,MEDIUM,dept-electrical-vm,completed,127,electrical-vm_tcp_flood_run40_20260522_204334,2026-05-22T20:45:41,""
+41,tcp_flood,MEDIUM,dept-computer-vm,completed,127,computer-vm_tcp_flood_run41_20260522_210041,2026-05-22T21:02:49,""
+42,http_flood,MEDIUM,dept-mechanical-vm,completed,128,mechanical-vm_http_flood_run42_20260522_211749,2026-05-22T21:19:57,""
+43,http_flood,MEDIUM,dept-electrical-vm,completed,128,electrical-vm_http_flood_run43_20260522_213457,2026-05-22T21:37:05,""
+44,dictionary_bruteforce,HIGH,dept-computer-vm,completed,20,computer-vm_dictionary_bruteforce_run44_20260522_215205,2026-05-22T21:52:25,""
+45,tcp_flood,MEDIUM,dept-mechanical-vm,completed,127,mechanical-vm_tcp_flood_run45_20260522_220725,2026-05-22T22:09:32,""
+46,tcp_flood,HIGH,dept-electrical-vm,completed,188,electrical-vm_tcp_flood_run46_20260522_222432,2026-05-22T22:27:40,""
+47,http_flood,MEDIUM,dept-computer-vm,completed,128,computer-vm_http_flood_run47_20260522_224240,2026-05-22T22:44:48,""
+48,dictionary_bruteforce,MEDIUM,dept-mechanical-vm,completed,23,mechanical-vm_dictionary_bruteforce_run48_20260522_225948,2026-05-22T23:00:11,""
+
+--- Scenario Counts ---
+tcp_flood: 14
+http_flood: 14
+dictionary_bruteforce: 20
+
+--- Intensity Counts ---
+BURST: 4
+HIGH: 14
+MEDIUM: 30
+
+--- Status Counts ---
+completed: 48
+
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.0Gi       1.2Gi       3.5Mi       1.8Gi       2.7Gi
+Swap:          6.0Gi       420Mi       5.6Gi

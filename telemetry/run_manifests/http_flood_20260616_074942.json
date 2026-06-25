@@ -1,0 +1,21 @@
+{
+  "run_id": "20260616_074942",
+  "scenario": "http_flood",
+  "started_at": "2026-06-16T07:49:42",
+  "finished_at": "2026-06-16T07:54:44",
+  "status": "completed",
+  "target": {
+    "url": "http://10.60.13.3:8080/"
+  },
+  "parameters": {
+    "workers": 10,
+    "duration": 300.0,
+    "method": "GET"
+  },
+  "results": {
+    "attempts": 1296,
+    "successes": 0,
+    "http_errors": 0,
+    "errors": 1296
+  }
+}

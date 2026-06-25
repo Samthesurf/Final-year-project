@@ -1,0 +1,21 @@
+{
+  "run_id": "electrical_http_flood_20260423_011402",
+  "scenario": "http_flood",
+  "started_at": "2026-04-23T00:14:06",
+  "finished_at": "2026-04-23T00:14:27",
+  "status": "completed",
+  "target": {
+    "url": "http://10.60.12.3:8080/health"
+  },
+  "parameters": {
+    "workers": 12,
+    "duration": 20.0,
+    "method": "GET"
+  },
+  "results": {
+    "attempts": 856,
+    "successes": 856,
+    "http_errors": 0,
+    "errors": 0
+  }
+}

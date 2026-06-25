@@ -1,0 +1,49 @@
+=== Interim Summary — After Run 240 — 2026-05-25T22:32:16 ===
+
+--- Campaign Progress ---
+{
+  "status": "running",
+  "current_run": 240,
+  "total_runs": 270,
+  "percentage": 88.9,
+  "last_scenario": "tcp_flood",
+  "last_intensity": "MEDIUM",
+  "last_target": "dept-mechanical-vm",
+  "last_status": "completed",
+  "failed_runs": 0,
+  "success_rate": 100.0,
+  "elapsed_hours": 84.6,
+  "estimated_remaining_hours": 7.5,
+  "last_update": "2026-05-25T22:32:16",
+  "campaign_start": "2026-05-22T09:58:31"
+}
+
+--- Run Log (last 10) ---
+231,dictionary_bruteforce,MEDIUM,dept-mechanical-vm,completed,23,mechanical-vm_dictionary_bruteforce_run231_20260525_075106,2026-05-25T07:51:29,""
+232,tcp_flood,MEDIUM,dept-electrical-vm,completed,128,electrical-vm_tcp_flood_run232_20260525_080629,2026-05-25T08:08:37,""
+233,dictionary_bruteforce,MEDIUM,dept-computer-vm,completed,22,computer-vm_dictionary_bruteforce_run233_20260525_082337,2026-05-25T08:23:59,""
+234,dictionary_bruteforce,HIGH,dept-mechanical-vm,completed,20,mechanical-vm_dictionary_bruteforce_run234_20260525_083859,2026-05-25T08:39:19,""
+235,dictionary_bruteforce,MEDIUM,dept-electrical-vm,completed,23,electrical-vm_dictionary_bruteforce_run235_20260525_085419,2026-05-25T08:54:42,""
+236,http_flood,HIGH,dept-computer-vm,completed,188,computer-vm_http_flood_run236_20260525_090942,2026-05-25T09:12:50,""
+237,http_flood,MEDIUM,dept-mechanical-vm,completed,130,mechanical-vm_http_flood_run237_20260525_092750,2026-05-25T09:30:00,""
+238,tcp_flood,HIGH,dept-electrical-vm,completed,188,electrical-vm_tcp_flood_run238_20260525_094500,2026-05-25T09:48:08,""
+239,http_flood,BURST,dept-computer-vm,completed,250,computer-vm_http_flood_run239_20260525_100308,2026-05-25T10:07:18,""
+240,tcp_flood,MEDIUM,dept-mechanical-vm,completed,130,mechanical-vm_tcp_flood_run240_20260525_223006,2026-05-25T22:32:16,""
+
+--- Scenario Counts ---
+tcp_flood: 78
+http_flood: 83
+dictionary_bruteforce: 79
+
+--- Intensity Counts ---
+BURST: 32
+HIGH: 63
+MEDIUM: 145
+
+--- Status Counts ---
+completed: 240
+
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       6.4Gi       1.0Gi       3.0Mi       618Mi       1.4Gi
+Swap:          6.0Gi       2.1Gi       3.9Gi

@@ -1,0 +1,688 @@
+{
+  "campaign_overview": {
+    "phase1_runs_total": 33,
+    "phase1_completed": 29,
+    "phase1_failed": 4,
+    "phase2_planned_runs": 270,
+    "phase2_intensity_distribution": {
+      "MEDIUM": 160,
+      "HIGH": 74,
+      "BURST": 36
+    },
+    "replay_runs": 4,
+    "grand_total": 274
+  },
+  "aggregate_by_attack_type": {},
+  "per_run_scores": [
+    {
+      "run_id": "computer-vm_dictionary_bruteforce_run5_20260522_010713",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 12,
+      "rf_positive": 7,
+      "rf_positive_pct": 58.3,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.5117,
+      "rf_probability_max": 0.604,
+      "mlp_probability_avg": 0.0011,
+      "mlp_probability_max": 0.0015,
+      "risk_score_avg": 0.0007,
+      "risk_score_max": 0.0008,
+      "risk_levels": {
+        "Low": 12
+      }
+    },
+    {
+      "run_id": "computer-vm_http_flood_run11_20260522_024254",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 100,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 5,
+      "mlp_positive_pct": 5.0,
+      "rf_probability_avg": 0.2405,
+      "rf_probability_max": 0.4203,
+      "mlp_probability_avg": 0.1244,
+      "mlp_probability_max": 0.5844,
+      "risk_score_avg": 0.0816,
+      "risk_score_max": 0.3834,
+      "risk_levels": {
+        "Low": 86,
+        "Moderate": 14
+      }
+    },
+    {
+      "run_id": "computer-vm_http_flood_run17_20260522_041704",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 49,
+      "rf_positive": 2,
+      "rf_positive_pct": 4.1,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.3458,
+      "rf_probability_max": 0.5077,
+      "mlp_probability_avg": 0.0027,
+      "mlp_probability_max": 0.0498,
+      "risk_score_avg": 0.0018,
+      "risk_score_max": 0.0327,
+      "risk_levels": {
+        "Low": 49
+      }
+    },
+    {
+      "run_id": "computer-vm_http_flood_run2_20260521_234823",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 21,
+      "rf_positive": 16,
+      "rf_positive_pct": 76.2,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.5613,
+      "rf_probability_max": 0.6557,
+      "mlp_probability_avg": 0.0207,
+      "mlp_probability_max": 0.0282,
+      "risk_score_avg": 0.0136,
+      "risk_score_max": 0.0185,
+      "risk_levels": {
+        "Low": 21
+      }
+    },
+    {
+      "run_id": "computer-vm_http_flood_run8_20260522_015318",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 92,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 3,
+      "mlp_positive_pct": 3.3,
+      "rf_probability_avg": 0.2649,
+      "rf_probability_max": 0.4682,
+      "mlp_probability_avg": 0.1311,
+      "mlp_probability_max": 0.5589,
+      "risk_score_avg": 0.086,
+      "risk_score_max": 0.3666,
+      "risk_levels": {
+        "Low": 78,
+        "Moderate": 14
+      }
+    },
+    {
+      "run_id": "computer-vm_tcp_flood_run2_20260522_001638",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 121,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 1,
+      "mlp_positive_pct": 0.8,
+      "rf_probability_avg": 0.196,
+      "rf_probability_max": 0.4303,
+      "mlp_probability_avg": 0.0947,
+      "mlp_probability_max": 0.6658,
+      "risk_score_avg": 0.066,
+      "risk_score_max": 0.464,
+      "risk_levels": {
+        "Low": 120,
+        "Moderate": 1
+      }
+    },
+    {
+      "run_id": "computer_http_flood_20260423_004407",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 120,
+      "rf_positive": 7,
+      "rf_positive_pct": 5.8,
+      "mlp_positive": 35,
+      "mlp_positive_pct": 29.2,
+      "rf_probability_avg": 0.3012,
+      "rf_probability_max": 0.5432,
+      "mlp_probability_avg": 0.354,
+      "mlp_probability_max": 0.845,
+      "risk_score_avg": 0.2322,
+      "risk_score_max": 0.5543,
+      "risk_levels": {
+        "Low": 72,
+        "Moderate": 44,
+        "High": 4
+      }
+    },
+    {
+      "run_id": "computer_http_flood_20260423_004805",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 117,
+      "rf_positive": 6,
+      "rf_positive_pct": 5.1,
+      "mlp_positive": 32,
+      "mlp_positive_pct": 27.4,
+      "rf_probability_avg": 0.2464,
+      "rf_probability_max": 0.6107,
+      "mlp_probability_avg": 0.3056,
+      "mlp_probability_max": 0.8207,
+      "risk_score_avg": 0.2004,
+      "risk_score_max": 0.5384,
+      "risk_levels": {
+        "High": 6,
+        "Low": 76,
+        "Moderate": 35
+      }
+    },
+    {
+      "run_id": "computer_http_flood_20260423_005325",
+      "scenario": "http_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 183,
+      "rf_positive": 8,
+      "rf_positive_pct": 4.4,
+      "mlp_positive": 14,
+      "mlp_positive_pct": 7.7,
+      "rf_probability_avg": 0.2267,
+      "rf_probability_max": 0.5978,
+      "mlp_probability_avg": 0.1506,
+      "mlp_probability_max": 0.8311,
+      "risk_score_avg": 0.0988,
+      "risk_score_max": 0.5452,
+      "risk_levels": {
+        "High": 1,
+        "Low": 163,
+        "Moderate": 19
+      }
+    },
+    {
+      "run_id": "computer_tcp_flood_20260423_005818",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-computer-vm",
+      "detection_count": 222,
+      "rf_positive": 2,
+      "rf_positive_pct": 0.9,
+      "mlp_positive": 7,
+      "mlp_positive_pct": 3.2,
+      "rf_probability_avg": 0.2455,
+      "rf_probability_max": 0.5321,
+      "mlp_probability_avg": 0.0832,
+      "mlp_probability_max": 0.8083,
+      "risk_score_avg": 0.058,
+      "risk_score_max": 0.5634,
+      "risk_levels": {
+        "Low": 214,
+        "High": 3,
+        "Moderate": 5
+      }
+    },
+    {
+      "run_id": "electrical-vm_dictionary_bruteforce_run10_20260522_022734",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 11,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.3077,
+      "rf_probability_max": 0.4813,
+      "mlp_probability_avg": 0.0025,
+      "mlp_probability_max": 0.0073,
+      "risk_score_avg": 0.0015,
+      "risk_score_max": 0.0042,
+      "risk_levels": {
+        "Low": 11
+      }
+    },
+    {
+      "run_id": "electrical-vm_dictionary_bruteforce_run13_20260522_031610",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 14,
+      "rf_positive": 6,
+      "rf_positive_pct": 42.9,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.4608,
+      "rf_probability_max": 0.5895,
+      "mlp_probability_avg": 0.0008,
+      "mlp_probability_max": 0.0012,
+      "risk_score_avg": 0.0005,
+      "risk_score_max": 0.0007,
+      "risk_levels": {
+        "Low": 14
+      }
+    },
+    {
+      "run_id": "electrical-vm_dictionary_bruteforce_run7_20260522_013758",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 10,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.3964,
+      "rf_probability_max": 0.4945,
+      "mlp_probability_avg": 0.0059,
+      "mlp_probability_max": 0.024,
+      "risk_score_avg": 0.0034,
+      "risk_score_max": 0.0138,
+      "risk_levels": {
+        "Low": 10
+      }
+    },
+    {
+      "run_id": "electrical-vm_tcp_flood_run19_20260522_044815",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 181,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.2422,
+      "rf_probability_max": 0.4776,
+      "mlp_probability_avg": 0.0218,
+      "mlp_probability_max": 0.1991,
+      "risk_score_avg": 0.0152,
+      "risk_score_max": 0.1388,
+      "risk_levels": {
+        "Low": 181
+      }
+    },
+    {
+      "run_id": "electrical-vm_tcp_flood_run1_20260521_235930",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 121,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 1,
+      "mlp_positive_pct": 0.8,
+      "rf_probability_avg": 0.1923,
+      "rf_probability_max": 0.3876,
+      "mlp_probability_avg": 0.1227,
+      "mlp_probability_max": 0.7228,
+      "risk_score_avg": 0.0855,
+      "risk_score_max": 0.5038,
+      "risk_levels": {
+        "Low": 120,
+        "High": 1
+      }
+    },
+    {
+      "run_id": "electrical-vm_tcp_flood_run4_20260522_004908",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 181,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.247,
+      "rf_probability_max": 0.478,
+      "mlp_probability_avg": 0.0285,
+      "mlp_probability_max": 0.1705,
+      "risk_score_avg": 0.0199,
+      "risk_score_max": 0.1188,
+      "risk_levels": {
+        "Low": 181
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_010519",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 22,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 1,
+      "mlp_positive_pct": 4.5,
+      "rf_probability_avg": 0.2158,
+      "rf_probability_max": 0.3663,
+      "mlp_probability_avg": 0.1088,
+      "mlp_probability_max": 0.5607,
+      "risk_score_avg": 0.0714,
+      "risk_score_max": 0.3678,
+      "risk_levels": {
+        "Low": 21,
+        "Moderate": 1
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_010900",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 21,
+      "rf_positive": 1,
+      "rf_positive_pct": 4.8,
+      "mlp_positive": 5,
+      "mlp_positive_pct": 23.8,
+      "rf_probability_avg": 0.2441,
+      "rf_probability_max": 0.5409,
+      "mlp_probability_avg": 0.231,
+      "mlp_probability_max": 0.8493,
+      "risk_score_avg": 0.1515,
+      "risk_score_max": 0.5571,
+      "risk_levels": {
+        "High": 1,
+        "Low": 16,
+        "Moderate": 4
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_011402",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 21,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 9,
+      "mlp_positive_pct": 42.9,
+      "rf_probability_avg": 0.23,
+      "rf_probability_max": 0.3587,
+      "mlp_probability_avg": 0.4509,
+      "mlp_probability_max": 0.9988,
+      "risk_score_avg": 0.2958,
+      "risk_score_max": 0.6552,
+      "risk_levels": {
+        "High": 7,
+        "Low": 11,
+        "Moderate": 3
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_011458",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 115,
+      "rf_positive": 1,
+      "rf_positive_pct": 0.9,
+      "mlp_positive": 44,
+      "mlp_positive_pct": 38.3,
+      "rf_probability_avg": 0.2448,
+      "rf_probability_max": 0.5166,
+      "mlp_probability_avg": 0.4022,
+      "mlp_probability_max": 0.9994,
+      "risk_score_avg": 0.2638,
+      "risk_score_max": 0.6556,
+      "risk_levels": {
+        "Moderate": 22,
+        "Low": 66,
+        "High": 27
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_011818",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 8,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 1,
+      "mlp_positive_pct": 12.5,
+      "rf_probability_avg": 0.3225,
+      "rf_probability_max": 0.4436,
+      "mlp_probability_avg": 0.1184,
+      "mlp_probability_max": 0.5766,
+      "risk_score_avg": 0.0777,
+      "risk_score_max": 0.3783,
+      "risk_levels": {
+        "Low": 7,
+        "Moderate": 1
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_011849",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 117,
+      "rf_positive": 14,
+      "rf_positive_pct": 12.0,
+      "mlp_positive": 50,
+      "mlp_positive_pct": 42.7,
+      "rf_probability_avg": 0.3227,
+      "rf_probability_max": 0.7432,
+      "mlp_probability_avg": 0.4606,
+      "mlp_probability_max": 1.0,
+      "risk_score_avg": 0.3022,
+      "risk_score_max": 0.656,
+      "risk_levels": {
+        "Low": 63,
+        "High": 39,
+        "Moderate": 15
+      }
+    },
+    {
+      "run_id": "electrical_http_flood_20260423_114453",
+      "scenario": "http_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 116,
+      "rf_positive": 14,
+      "rf_positive_pct": 12.1,
+      "mlp_positive": 21,
+      "mlp_positive_pct": 18.1,
+      "rf_probability_avg": 0.2965,
+      "rf_probability_max": 0.6446,
+      "mlp_probability_avg": 0.2758,
+      "mlp_probability_max": 0.9702,
+      "risk_score_avg": 0.1809,
+      "risk_score_max": 0.6365,
+      "risk_levels": {
+        "High": 15,
+        "Moderate": 14,
+        "Low": 87
+      }
+    },
+    {
+      "run_id": "electrical_tcp_flood_20260423_174016",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 20,
+      "rf_positive": 4,
+      "rf_positive_pct": 20.0,
+      "mlp_positive": 5,
+      "mlp_positive_pct": 25.0,
+      "rf_probability_avg": 0.3074,
+      "rf_probability_max": 0.5826,
+      "mlp_probability_avg": 0.2881,
+      "mlp_probability_max": 0.9172,
+      "risk_score_avg": 0.2008,
+      "risk_score_max": 0.6393,
+      "risk_levels": {
+        "High": 5,
+        "Low": 15
+      }
+    },
+    {
+      "run_id": "electrical_tcp_flood_20260423_175554",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-electrical-vm",
+      "detection_count": 19,
+      "rf_positive": 3,
+      "rf_positive_pct": 15.8,
+      "mlp_positive": 5,
+      "mlp_positive_pct": 26.3,
+      "rf_probability_avg": 0.2907,
+      "rf_probability_max": 0.5274,
+      "mlp_probability_avg": 0.313,
+      "mlp_probability_max": 0.9156,
+      "risk_score_avg": 0.2181,
+      "risk_score_max": 0.6382,
+      "risk_levels": {
+        "High": 4,
+        "Low": 14,
+        "Moderate": 1
+      }
+    },
+    {
+      "run_id": "mechanical-vm_dictionary_bruteforce_run15_20260522_034637",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-mechanical-vm",
+      "detection_count": 14,
+      "rf_positive": 3,
+      "rf_positive_pct": 21.4,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.4035,
+      "rf_probability_max": 0.5686,
+      "mlp_probability_avg": 0.0012,
+      "mlp_probability_max": 0.0018,
+      "risk_score_avg": 0.0007,
+      "risk_score_max": 0.001,
+      "risk_levels": {
+        "Low": 14
+      }
+    },
+    {
+      "run_id": "mechanical-vm_dictionary_bruteforce_run21_20260522_052127",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-mechanical-vm",
+      "detection_count": 14,
+      "rf_positive": 2,
+      "rf_positive_pct": 14.3,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.3664,
+      "rf_probability_max": 0.5764,
+      "mlp_probability_avg": 0.0002,
+      "mlp_probability_max": 0.0005,
+      "risk_score_avg": 0.0001,
+      "risk_score_max": 0.0003,
+      "risk_levels": {
+        "Low": 14
+      }
+    },
+    {
+      "run_id": "mechanical-vm_dictionary_bruteforce_run3_20260522_003345",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-mechanical-vm",
+      "detection_count": 15,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.3171,
+      "rf_probability_max": 0.4522,
+      "mlp_probability_avg": 0.0437,
+      "mlp_probability_max": 0.0826,
+      "risk_score_avg": 0.0251,
+      "risk_score_max": 0.0474,
+      "risk_levels": {
+        "Low": 15
+      }
+    },
+    {
+      "run_id": "mechanical-vm_dictionary_bruteforce_run6_20260522_012236",
+      "scenario": "dictionary_bruteforce",
+      "target_vm": "dept-mechanical-vm",
+      "detection_count": 12,
+      "rf_positive": 3,
+      "rf_positive_pct": 25.0,
+      "mlp_positive": 0,
+      "mlp_positive_pct": 0.0,
+      "rf_probability_avg": 0.4685,
+      "rf_probability_max": 0.5572,
+      "mlp_probability_avg": 0.2716,
+      "mlp_probability_max": 0.3816,
+      "risk_score_avg": 0.1559,
+      "risk_score_max": 0.219,
+      "risk_levels": {
+        "Low": 12
+      }
+    },
+    {
+      "run_id": "mechanical-vm_http_flood_run9_20260522_021027",
+      "scenario": "http_flood",
+      "target_vm": "dept-mechanical-vm",
+      "detection_count": 93,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 25,
+      "mlp_positive_pct": 26.9,
+      "rf_probability_avg": 0.2522,
+      "rf_probability_max": 0.4705,
+      "mlp_probability_avg": 0.2976,
+      "mlp_probability_max": 0.8251,
+      "risk_score_avg": 0.1952,
+      "risk_score_max": 0.5413,
+      "risk_levels": {
+        "Low": 58,
+        "Moderate": 28,
+        "High": 7
+      }
+    },
+    {
+      "run_id": "mechanical-vm_tcp_flood_run12_20260522_030001",
+      "scenario": "tcp_flood",
+      "target_vm": "dept-mechanical-vm",
+      "detection_count": 61,
+      "rf_positive": 0,
+      "rf_positive_pct": 0.0,
+      "mlp_positive": 1,
+      "mlp_positive_pct": 1.6,
+      "rf_probability_avg": 0.2669,
+      "rf_probability_max": 0.4652,
+      "mlp_probability_avg": 0.0482,
+      "mlp_probability_max": 0.5951,
+      "risk_score_avg": 0.0336,
+      "risk_score_max": 0.4148,
+      "risk_levels": {
+        "Low": 60,
+        "Moderate": 1
+      }
+    }
+  ],
+  "model_performance": {
+    "detection_rates": {
+      "http_flood": {
+        "rf": 0.058,
+        "mlp": 0.205
+      },
+      "tcp_flood": {
+        "rf": 0.01,
+        "mlp": 0.022
+      },
+      "dictionary_bruteforce": {
+        "rf": 0.206,
+        "mlp": 0.0
+      },
+      "arp_spoofing": {
+        "rf": null,
+        "mlp": null
+      }
+    },
+    "peak_confidence": {
+      "http_flood": {
+        "max_rf": 0.743,
+        "max_mlp": 1.0,
+        "max_risk": 0.656
+      },
+      "tcp_flood": {
+        "max_rf": 0.583,
+        "max_mlp": 0.917,
+        "max_risk": 0.639
+      },
+      "dictionary_bruteforce": {
+        "max_rf": 0.604,
+        "max_mlp": 0.382,
+        "max_risk": 0.219
+      }
+    }
+  },
+  "risk_level_distribution": {
+    "Low": 1881,
+    "Moderate": 222,
+    "High": 120,
+    "total": 2223
+  },
+  "system_health": {
+    "ram_total_gb": 7.8,
+    "vm_ram_total_gb": 4.25,
+    "min_available_ram_gb": 3.0,
+    "max_swap_used_kb": 780,
+    "disk_used_gb": 30,
+    "disk_total_gb": 232
+  }
+}

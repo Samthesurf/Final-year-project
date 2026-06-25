@@ -1,0 +1,11 @@
+<network>
+  <name>dept-mechanical-net</name>
+  <bridge name="virbr-mec" stp="on" delay="0"/>
+  <forward mode="nat"/>
+  <ip address="10.60.18.1" netmask="255.255.255.248">
+    <dhcp>
+      <host mac="52:54:00:E0:18:01" name="router-vm-mec" ip="10.60.18.2"/>
+      <host mac="52:54:00:E0:18:02" name="dept-mechanical-vm" ip="10.60.18.3"/>
+    </dhcp>
+  </ip>
+</network>

@@ -1,0 +1,21 @@
+{
+  "run_id": "electrical_tcp_flood_20260423_174016",
+  "scenario": "tcp_flood",
+  "started_at": "2026-04-23T16:40:19",
+  "finished_at": "2026-04-23T16:44:00",
+  "status": "completed",
+  "target": {
+    "host": "10.60.12.3",
+    "port": 8080
+  },
+  "parameters": {
+    "workers": 16,
+    "duration": 220.0,
+    "payload_size": 256
+  },
+  "results": {
+    "attempts": 3730,
+    "connections_opened": 0,
+    "errors": 3730
+  }
+}

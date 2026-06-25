@@ -1,0 +1,55 @@
+#!/sbin/openrc-run
+# ── ids-monitor ──────────────────────────────────────────────────────
+# OpenRC service to run pi_ids_monitor.py on department and router VMs.
+# Config file: /etc/conf.d/ids-monitor
+# ─────────────────────────────────────────────────────────────────────
+
+name="IDS Network Monitor"
+description="Live packet capture and ML inference for intrusion detection"
+
+: ${NODE_NAME:="$(hostname)"}
+: ${DEPARTMENT:=""}
+: ${VM_ROLE:=""}
+
+if [ -z "${VM_ROLE}" ]; then
+    if [ -n "${DEPARTMENT}" ]; then
+        VM_ROLE="department"
+    else
+        VM_ROLE="router"
+    fi
+fi
+
+command="/usr/bin/python3"
+if [ -x "/opt/college-ids/.venv/bin/python3" ]; then
+    command="/opt/college-ids/.venv/bin/python3"
+fi
+department_flag=""
+if [ -n "${DEPARTMENT}" ]; then
+    department_flag="--department ${DEPARTMENT}"
+fi
+command_args="/opt/college-ids/scripts/pi_ids_monitor.py \
+    --model-dir /opt/college-ids/models \
+    --node-name ${NODE_NAME} \
+    --vm-name ${NODE_NAME} \
+    --vm-role ${VM_ROLE} \
+    ${department_flag} \
+    --log-file /opt/college-ids/logs/ids_monitor_log.csv \
+    --state-file /opt/college-ids/telemetry/monitor_states/${NODE_NAME}.json \
+    --override-file /opt/college-ids/telemetry/monitor_overrides/${NODE_NAME}.json"
+command_background=true
+pidfile="/var/run/ids-monitor.pid"
+output_log="/opt/college-ids/logs/ids-monitor.log"
+error_log="/opt/college-ids/logs/ids-monitor.err"
+
+depend() {
+    need net
+    after firewall ids-heartbeat
+}
+
+start_pre() {
+    checkpath --directory --owner root:root --mode 0755 \
+        /opt/college-ids/logs \
+        /opt/college-ids/traffic_logs \
+        /opt/college-ids/telemetry/monitor_states \
+        /opt/college-ids/telemetry/monitor_overrides
+}

@@ -1,0 +1,16 @@
+# Minimal Alpine container image for department "PC" containers.
+# Built inside each department VM to serve as workstations/services.
+FROM alpine:3.23
+
+RUN apk add --no-cache \
+    python3 \
+    py3-requests \
+    curl \
+    wget \
+    bash \
+    && mkdir -p /app /data
+
+WORKDIR /app
+
+# Default: just stay alive as a passive workstation
+CMD ["sh", "-c", "echo 'Container $(hostname) ready'; while true; do sleep 3600; done"]

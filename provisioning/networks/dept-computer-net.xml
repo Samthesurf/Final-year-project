@@ -1,0 +1,11 @@
+<network>
+  <name>dept-computer-net</name>
+  <bridge name="virbr-cpe" stp="on" delay="0"/>
+  <forward mode="nat"/>
+  <ip address="10.60.13.1" netmask="255.255.255.248">
+    <dhcp>
+      <host mac="52:54:00:E0:13:01" name="router-vm-cpe" ip="10.60.13.2"/>
+      <host mac="52:54:00:E0:13:02" name="dept-computer-vm" ip="10.60.13.3"/>
+    </dhcp>
+  </ip>
+</network>

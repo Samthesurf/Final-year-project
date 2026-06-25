@@ -1,0 +1,55 @@
+# Python local state
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw public datasets, intentionally not stored in this repo
+/data/
+benign dataset/
+DOS/
+ARP Spoofing/
+Brute force/
+Mirai dataset/
+DDoS-*.csv
+DoS-*.csv
+Train_Test_*.csv
+
+# VM disk images and installers, intentionally not stored in this repo
+*.iso
+*.qcow2
+*.img
+*.raw
+*.vmdk
+*.vdi
+*.ova
+*.ovf
+provisioning/overlays/
+provisioning/golden-image/*.qcow2
+
+# Generated runtime state
+telemetry/heartbeats/*.json
+telemetry/container_stats/*.json
+telemetry/monitor_states/*.json
+telemetry/run_manifests/*.lock
+traffic_logs/
+
+# Bulky screenshots and archives
+results_archive/screenshots/
+results_archive/screenshots_cropped/
+results_archive/*.zip
+results_archive/*.tar.gz
+results_archive/screenshots_part_*
+log_archive/
+charts_cropped/
+
+# Office/report working files
+*.docx
+*.docm
+*.pdf
+.~*
+~$*

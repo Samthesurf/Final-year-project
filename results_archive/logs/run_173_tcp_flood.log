@@ -1,0 +1,28 @@
+[OK] Active manifest written on attacker-vm: tcp_flood_computer-vm_tcp_flood_run173_20260524_152307.json
+[OK] Override active on dept-computer-vm (10.60.0.13) scenario=tcp_flood run_id=computer-vm_tcp_flood_run173_20260524_152307
+[OK] Override active on router-vm (10.50.0.2) scenario=tcp_flood run_id=computer-vm_tcp_flood_run173_20260524_152307
+[RUN] python3 /opt/college-ids/scripts/attack_runner.py tcp_flood --run-id computer-vm_tcp_flood_run173_20260524_152307 --host 10.60.0.13 --port 8080 --workers 16 --duration 120 --payload-size 256 --event-log /opt/college-ids/traffic_logs/attack_runner.jsonl --manifest-file /opt/college-ids/telemetry/run_manifests/tcp_flood_computer-vm_tcp_flood_run173_20260524_152307.json
+{
+  "run_id": "computer-vm_tcp_flood_run173_20260524_152307",
+  "scenario": "tcp_flood",
+  "started_at": "2026-05-24T15:23:14",
+  "finished_at": "2026-05-24T15:25:14",
+  "status": "completed",
+  "target": {
+    "host": "10.60.0.13",
+    "port": 8080
+  },
+  "parameters": {
+    "workers": 16,
+    "duration": 120.0,
+    "payload_size": 256
+  },
+  "results": {
+    "attempts": 1920,
+    "connections_opened": 0,
+    "errors": 1920
+  }
+}
+[DONE] Live attack complete: run_id=computer-vm_tcp_flood_run173_20260524_152307 scenario=tcp_flood target=dept-computer-vm
+[OK] Override cleared on dept-computer-vm
+[OK] Override cleared on router-vm
